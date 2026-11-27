@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Tracking | Where Is My Train & Bus</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .train-page {
+            max-width: 750px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #142b4b;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .train-page input {
+            width: 90%;
+            padding: 14px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .train-page button {
+            padding: 13px 30px;
+            background: #1685ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 25px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="train-page">
+        <h1>🚆 Train Tracking</h1>
+        <p>Enter your train number to search.</p>
+
+        <input type="text" id="trainNumber"
+               placeholder="Enter Train Number">
+
+        <br>
+
+        <button onclick="searchTrain()">Search Train</button>
+
+        <div id="result"></div>
+
+        <br>
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById("trainNumber").value =
+            params.get("number") || "";
+
+        function searchTrain() {
+            const number = document.getElementById("trainNumber").value.trim();
+
+            if (!number) {
+                alert("Please enter train number");
+                return;
+            }
+
+            document.getElementById("result").innerHTML =
+                "<h3>Train Number: " + number + "</h3>" +
+                "<p>Live tracking API integration is pending.</p>";
+        }
+    </script>
+
+</body>
+</html>

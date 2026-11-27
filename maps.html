@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Maps | Where Is My Train & Bus</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .map-page {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #142b4b;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .map-button {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 22px;
+            background: #1685ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="map-page">
+        <h1>🗺️ Explore Maps</h1>
+        <p>Explore places, roads and routes on the map.</p>
+
+        <a class="map-button"
+           href="https://www.google.com/maps"
+           target="_blank">Open Google Maps</a>
+
+        <iframe
+            class="map-frame"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=77.4%2C14.4%2C78.2%2C14.9&layer=mapnik"
+            title="Explore Map">
+        </iframe>
+
+        <br><br

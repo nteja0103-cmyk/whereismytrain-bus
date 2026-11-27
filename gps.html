@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Tracking | Where Is My Train & Bus</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .gps-page {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #142b4b;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .gps-page button {
+            padding: 13px 25px;
+            background: #1685ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #location {
+            margin-top: 25px;
+            line-height: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gps-page">
+        <h1>📍 My GPS Location</h1>
+        <p>Allow location permission to find your own current location.</p>
+
+        <button onclick="getMyLocation()">Find My Location</button>
+
+        <div id="location"></div>
+
+        <br>
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <script>
+        function getMyLocation() {
+            const output = document.getElementById("location");
+
+            if (!navigator.geolocation) {
+                output.innerHTML = "Your browser does not support GPS.";
+                return;
+            }
+
+            output.innerHTML = "Getting your location...";
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    output.innerHTML =
+                        "<h3>Your Current Location</h3>" +
+                        "Latitude: " + lat + "<br>" +
+                        "Longitude: " + lon + "<br><br>" +
+                        '<a target="_blank" href="https://www.google.com/maps?q=' +
+                        lat + ',' + lon + '">View on Google Maps</

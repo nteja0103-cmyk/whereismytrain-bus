@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle RC Information</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .vehicle-page {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #142b4b;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .vehicle-page input {
+            width: 90%;
+            padding: 14px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .vehicle-page button {
+            padding: 13px 25px;
+            background: #1685ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vehicle-page">
+        <h1>🚘 Vehicle RC Information</h1>
+        <p>Enter your vehicle registration number.</p>
+
+        <input type="text" id="rcNumber"
+               placeholder="Example: AP02AB1234">
+
+        <br>
+
+        <button onclick="checkRC()">Check RC</button>
+
+        <div id="result"></div>
+
+        <br>
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <script>
+        function checkRC() {
+            const rc = document.getElementById("rcNumber")
+                .value.trim().toUpperCase();
+
+            const result = document.getElementById("result");
+
+            if (!/^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{1,4}$/.test(rc)) {
+                result.innerHTML = "Please enter a valid vehicle registration number.";
+                return;
+            }
