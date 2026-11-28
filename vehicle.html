@@ -3,64 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle RC Information</title>
+    <title>Vehicle Information | Zyno Technologies</title>
     <link rel="stylesheet" href="style.css">
+
     <style>
-        .vehicle-page {
+        .vehicle-container {
             max-width: 700px;
             margin: 50px auto;
-            padding: 30px;
-            background: #142b4b;
+            padding: 25px;
+            background: white;
             border-radius: 15px;
-            color: white;
-            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
         }
 
-        .vehicle-page input {
-            width: 90%;
+        .vehicle-container h1 {
+            text-align: center;
+            color: #123b68;
+        }
+
+        .vehicle-container p {
+            text-align: center;
+            color: #555;
+        }
+
+        .vehicle-container input {
+            width: 100%;
             padding: 14px;
             margin: 15px 0;
-            border: none;
+            border: 1px solid #ccc;
             border-radius: 8px;
+            box-sizing: border-box;
         }
 
-        .vehicle-page button {
-            padding: 13px 25px;
-            background: #1685ff;
+        .vehicle-container button {
+            width: 100%;
+            padding: 14px;
+            background: #123b68;
             color: white;
             border: none;
             border-radius: 8px;
             cursor: pointer;
+            font-size: 16px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
         }
     </style>
 </head>
+
 <body>
 
-    <div class="vehicle-page">
-        <h1>🚘 Vehicle RC Information</h1>
-        <p>Enter your vehicle registration number.</p>
+<header>
+    <h2>Zyno Technologies</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="train.html">Trains</a>
+        <a href="bus.html">Buses</a>
+        <a href="maps.html">Maps</a>
+    </nav>
+</header>
 
-        <input type="text" id="rcNumber"
-               placeholder="Example: AP02AB1234">
+<main class="vehicle-container">
 
-        <br>
+    <h1>Vehicle Information</h1>
 
-        <button onclick="checkRC()">Check RC</button>
+    <p>Enter a vehicle number to search for it on the map.</p>
 
-        <div id="result"></div>
+    <form id="vehicleForm">
+        <input
+            type="text"
+            id="vehicleNumber"
+            placeholder="Enter vehicle number"
+            required
+        >
 
-        <br>
-        <a href="index.html">← Back to Home</a>
-    </div>
+        <button type="submit">Search Vehicle</button>
+    </form>
 
-    <script>
-        function checkRC() {
-            const rc = document.getElementById("rcNumber")
-                .value.trim().toUpperCase();
+    <div id="result"></div>
 
-            const result = document.getElementById("result");
+</main>
 
-            if (!/^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{1,4}$/.test(rc)) {
-                result.innerHTML = "Please enter a valid vehicle registration number.";
-                return;
-            }
+<footer>
+    <p>© 2026 Zyno Technologies. All rights reserved.</p>
+</footer>
+
+<script>
+    const form = document.getElementById("vehicleForm");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const vehicleNumber = document
+            .getElementById("vehicleNumber")
+            .value.trim();
+
+        if (!vehicleNumber) {
+            alert("Please enter a vehicle number.");
+            return;
+        }
+
+        result.style.display = "block";
+
+        result.innerHTML = `
+            <h3>Vehicle Search</h3>
+            <p>Vehicle Number: <strong>${vehicleNumber.replace(/[&<>"']/g, "")}</strong></p>
+            <p>Live vehicle tracking is not connected yet.</p>
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(vehicleNumber)}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Search on Google Maps
+            </a>
+        `;
+    });
+</script>
+
+</body>
+</html>
