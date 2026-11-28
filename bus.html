@@ -1,125 +1,261 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Bus Tracking | Where Is My Train & Bus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Explore bus routes and travel information across India with Zyno Technologies.">
 
-    <link rel="stylesheet" href="style.css">
+<title>Bus Information | Zyno Technologies</title>
 
-    <style>
-        .bus-page {
-            max-width: 700px;
-            margin: 50px auto;
-            padding: 30px;
-            background: #101d3b;
-            color: white;
-            border-radius: 15px;
-            text-align: center;
-        }
+<link rel="stylesheet" href="style.css">
 
-        .bus-page h1 {
-            color: #4da3ff;
-            margin-bottom: 15px;
-        }
+<style>
+    .bus-section {
+        max-width: 850px;
+        margin: 60px auto;
+        padding: 25px;
+    }
 
-        .bus-page p {
-            margin: 15px 0;
-        }
+    .bus-section h1 {
+        text-align: center;
+        color: #07152e;
+        margin-bottom: 12px;
+    }
 
-        .bus-page select,
-        .bus-page input {
-            width: 100%;
-            padding: 13px;
-            margin: 12px 0;
-            border: 1px solid #526b99;
-            border-radius: 8px;
-            background: #17294d;
-            color: white;
-            font-size: 16px;
-        }
+    .bus-intro {
+        text-align: center;
+        color: #65738a;
+        margin-bottom: 30px;
+    }
 
-        .bus-page button {
-            padding: 13px 25px;
-            background: #168cff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+    .bus-form {
+        display: grid;
+        gap: 15px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #e1e7f0;
+    }
 
-        .bus-page button:hover {
-            background: #0066cc;
-        }
+    .bus-form label {
+        font-weight: bold;
+        color: #172033;
+    }
 
-        #busResult {
-            margin-top: 20px;
+    .bus-form input,
+    .bus-form select {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ccd5e3;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    .bus-form button {
+        padding: 14px;
+        background: #087cf0;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .bus-result {
+        margin-top: 22px;
+        padding: 20px;
+        background: white;
+        border: 1px solid #e1e7f0;
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .bus-result a {
+        color: #087cf0;
+        font-weight: bold;
+    }
+
+    .notice {
+        margin-top: 20px;
+        padding: 15px;
+        background: #fff7e6;
+        border-left: 4px solid #f0ad32;
+        color: #76551a;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+        .bus-section {
             padding: 15px;
-            background: #17294d;
-            border-radius: 8px;
-            overflow-wrap: anywhere;
         }
-    </style>
-</head>
+    }
+</style>
 
-<body>
+</head><body><header class="header">
+    <div class="container navbar">    <a href="index.html" class="logo">
+        ZYNO <span>TECHNOLOGIES</span>
+    </a>
 
-    <div class="bus-page">
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="train.html">Trains</a>
+        <a href="bus.html">Buses</a>
+        <a href="maps.html">Maps</a>
+    </nav>
 
-        <h1>Live Bus Tracking</h1>
+</div>
 
-        <p>Select your bus network</p>
+</header><main class="bus-section"><h1>🚌 Bus Route Information</h1>
 
-        <select id="network">
-            <option value="">Select Bus Network</option>
-            <option value="apsrtc">APSRTC - Andhra Pradesh</option>
-            <option value="tgsrtc">TGSRTC - Telangana</option>
-            <option value="delhi">Delhi Buses</option>
-            <option value="bengaluru">Bengaluru Buses</option>
-            <option value="mumbai">Mumbai Buses</option>
-        </select>
+<p class="bus-intro">
+    Find bus route information and explore public transport journeys.
+</p>
 
+<form class="bus-form" id="busSearchForm">
+
+    <div>
+        <label for="busFrom">From</label>
         <input
             type="text"
-            id="busNumber"
-            placeholder="Enter Bus Number (Optional)"
+            id="busFrom"
+            placeholder="Enter starting location"
+            required
         >
-
-        <button type="button" onclick="searchBuses()">
-            Find Live Buses
-        </button>
-
-        <div id="busResult">
-            Select a network and search.
-        </div>
-
-        <br>
-
-        <a href="index.html" style="color:#4da3ff;">
-            Back to Home
-        </a>
-
     </div>
 
-    <script>
-        function searchBuses() {
+    <div>
+        <label for="busTo">To</label>
+        <input
+            type="text"
+            id="busTo"
+            placeholder="Enter destination"
+            required
+        >
+    </div>
 
-            const network = document.getElementById("network").value;
-            const busNumber = document.getElementById("busNumber").value.trim();
-            const result = document.getElementById("busResult");
+    <div>
+        <label for="busOperator">Transport Operator</label>
 
-            if (!network) {
-                result.textContent = "Please select a bus network.";
-                return;
-            }
+        <select id="busOperator">
+            <option value="all">All available operators</option>
+            <option value="APSRTC">APSRTC</option>
+            <option value="TGSRTC">TGSRTC</option>
+            <option value="KSRTC">KSRTC</option>
+            <option value="Other">Other operators</option>
+        </select>
+    </div>
 
+    <button type="submit">
+        Search Bus Route
+    </button>
+
+</form>
+
+<div class="bus-result" id="busResult" aria-live="polite">
+    <p>Enter your starting point and destination to explore the route.</p>
+</div>
+
+<div class="notice">
+    <strong>Live tracking notice:</strong>
+    Real-time bus locations and seat availability are not currently
+    connected. This page does not display invented bus locations.
+</div>
+
+</main><footer class="footer"><h3>ZYNO TECHNOLOGIES</h3>
+
+<p>Smart Digital Solutions</p>
+
+<p>
+    © <span id="year"></span> Zyno Technologies
+</p>
+
+</footer><script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("busSearchForm");
+    const fromInput = document.getElementById("busFrom");
+    const toInput = document.getElementById("busTo");
+    const operatorInput = document.getElementById("busOperator");
+    const result = document.getElementById("busResult");
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    function searchRoute(from, to, operator) {
+
+        const heading = document.createElement("h2");
+        heading.textContent = "Route Search";
+
+        const route = document.createElement("p");
+        route.textContent = "From: " + from + " → To: " + to;
+
+        const selectedOperator = document.createElement("p");
+        selectedOperator.textContent =
+            "Selected operator: " + operator;
+
+        const message = document.createElement("p");
+        message.textContent =
+            "Live bus schedules and bus locations are not available through a connected operator API yet.";
+
+        const link = document.createElement("a");
+        const mapURL = new URL("https://www.google.com/maps/dir/");
+
+        mapURL.searchParams.set("api", "1");
+        mapURL.searchParams.set("origin", from);
+        mapURL.searchParams.set("destination", to);
+        mapURL.searchParams.set("travelmode", "transit");
+
+        link.href = mapURL.toString();
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Explore public transport route on Google Maps";
+
+        result.replaceChildren(
+            heading,
+            route,
+            selectedOperator,
+            message,
+            link
+        );
+    }
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const from = fromInput.value.trim();
+        const to = toInput.value.trim();
+        const operator = operatorInput.value;
+
+        if (!from || !to) {
             result.textContent =
-                "Selected Network: " + network.toUpperCase() +
-                (busNumber ? " | Bus Number: " + busNumber : "") +
-                ". Live bus API integration is required to display actual bus locations.";
+                "Please enter both starting point and destination.";
+            return;
         }
-    </script>
 
-</body>
+        if (from.toLowerCase() === to.toLowerCase()) {
+            result.textContent =
+                "Starting point and destination must be different.";
+            return;
+        }
+
+        searchRoute(from, to, operator);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialSearch = params.get("search");
+
+    if (initialSearch) {
+        const parts = initialSearch.split(" to ");
+
+        if (parts.length === 2) {
+            fromInput.value = parts[0].trim();
+            toInput.value = parts[1].trim();
+        } else {
+            fromInput.value = initialSearch;
+        }
+    }
+
+});
+</script></body>
 </html>
