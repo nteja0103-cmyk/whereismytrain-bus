@@ -1,190 +1,439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Live Train Tracking</title>
+    <meta name="description" content="Search Indian train live status and travel information with Zyno Technologies.">
 
-<link rel="stylesheet" href="style.css">
+    <title>Train Tracking | Zyno Technologies</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <link rel="stylesheet" href="style.css">
 
-.train-page {
-    max-width: 750px;
-    margin: 40px auto;
-    padding: 20px;
-    color: white;
-    text-align: center;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-.train-page h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
+        .page-section {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
 
-.train-page input {
-    width: 100%;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 16px;
-}
+        .page-section h1 {
+            text-align: center;
+            color: #07152e;
+            margin-bottom: 12px;
+        }
 
-.train-page button {
-    width: 100%;
-    padding: 14px;
-    background: #078cff;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 17px;
-    cursor: pointer;
-}
+        .page-intro {
+            text-align: center;
+            color: #65738a;
+            margin-bottom: 30px;
+        }
 
-.train-page button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
+        .train-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
 
-#trainResult {
-    margin-top: 25px;
-    text-align: left;
-}
+        .train-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #ccd5e3;
+            border-radius: 8px;
+            font-size: 16px;
+        }
 
-.train-card {
-    background: #172b49;
-    padding: 18px;
-    margin-bottom: 15px;
-    border-radius: 12px;
-    overflow-wrap: anywhere;
-}
+        .train-search button {
+            padding: 14px 25px;
+            border: 0;
+            border-radius: 8px;
+            background: #087cf0;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.train-card h3 {
-    color: #42baff;
-    margin-top: 0;
-}
+        .train-search button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-.train-item {
-    padding: 10px 0;
-    border-bottom: 1px solid #40516a;
-}
+        .result-box {
+            background: white;
+            border: 1px solid #e1e7f0;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 100px;
+            overflow-wrap: anywhere;
+        }
 
-.train-label {
-    color: #aebed4;
-    font-size: 13px;
-    display: block;
-    margin-bottom: 5px;
-}
+        .status-message {
+            color: #52627a;
+            text-align: center;
+        }
 
-.train-value {
-    font-size: 16px;
-    font-weight: 600;
-}
+        .train-card {
+            background: #f4f8ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
 
-.error {
-    background: #612b35;
-    padding: 15px;
-    border-radius: 8px;
-}
+        .train-card h2 {
+            color: #087cf0;
+            margin-bottom: 8px;
+        }
 
-.loading {
-    text-align: center;
-    padding: 20px;
-}
+        .train-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
 
-</style>
+        .info-item {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #52627a;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .info-item span {
+            color: #07152e;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .route-title {
+            margin: 25px 0 15px;
+            color: #07152e;
+        }
+
+        .station-item {
+            padding: 15px;
+            border-left: 3px solid #087cf0;
+            border-bottom: 1px solid #e1e7f0;
+            margin-left: 8px;
+        }
+
+        .station-item strong {
+            color: #07152e;
+        }
+
+        .station-item p {
+            color: #65738a;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .error-message {
+            color: #d93025;
+            text-align: center;
+        }
+
+        @media (max-width: 500px) {
+            .page-section {
+                margin: 25px auto;
+                padding: 15px;
+            }
+
+            .train-search {
+                flex-direction: column;
+            }
+
+            .train-search button {
+                width: 100%;
+            }
+
+            .train-info {
+                grid-template-columns: 1fr;
+            }
+
+            .train-card {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="train-page">
+<header class="header">
+    <div class="container navbar">
 
-    <h1>🚆 Live Train Tracking</h1>
+        <a href="index.html" class="logo">
+            ZYNO <span>TECHNOLOGIES</span>
+        </a>
 
-    <p>Enter your Indian Train Number</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="train.html">Trains</a>
+            <a href="bus.html">Buses</a>
+            <a href="maps.html">Maps</a>
+        </nav>
 
-    <input
-        type="text"
-        id="trainNumber"
-        placeholder="Example: 12727"
-        maxlength="6"
-        inputmode="numeric"
-    >
+    </div>
+</header>
 
-    <button id="searchButton" onclick="searchTrain()">
-        Search Train
-    </button>
+<main class="page-section">
 
-    <div id="trainResult" aria-live="polite">
-        <div class="train-card">
-            Enter a train number to see train information.
-        </div>
+    <h1>🚆 Train Live Status</h1>
+
+    <p class="page-intro">
+        Enter a train number to check its available live status.
+    </p>
+
+    <form class="train-search" id="trainSearchForm">
+
+        <input
+            type="text"
+            id="trainNumber"
+            placeholder="Enter train number"
+            inputmode="numeric"
+            maxlength="6"
+            required
+        >
+
+        <button type="submit" id="trainSearchButton">
+            Search Train
+        </button>
+
+    </form>
+
+    <div class="result-box" id="trainResult" aria-live="polite">
+
+        <p class="status-message">
+            Enter a train number to begin.
+        </p>
+
     </div>
 
-</div>
+</main>
+
+<footer class="footer">
+
+    <h3>ZYNO TECHNOLOGIES</h3>
+
+    <p>Smart Digital Solutions</p>
+
+    <p>© <span id="year"></span> Zyno Technologies</p>
+
+</footer>
 
 <script>
 
-const result = document.getElementById("trainResult");
-const searchButton = document.getElementById("searchButton");
-const trainInput = document.getElementById("trainNumber");
+document.addEventListener("DOMContentLoaded", function () {
 
-function formatLabel(key) {
+    const form = document.getElementById("trainSearchForm");
+    const input = document.getElementById("trainNumber");
+    const button = document.getElementById("trainSearchButton");
+    const result = document.getElementById("trainResult");
 
-    return String(key)
-        .replace(/([a-z])([A-Z])/g, "$1 $2")
-        .replace(/[_-]/g, " ")
-        .replace(/\b\w/g, char => char.toUpperCase());
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 
-}
+    function addInfo(container, label, value) {
 
-function formatValue(value) {
+        const item = document.createElement("div");
+        item.className = "info-item";
 
-    if (value === null || value === undefined) {
-        return "Not available";
+        const title = document.createElement("strong");
+        title.textContent = label;
+
+        const text = document.createElement("span");
+
+        text.textContent =
+            value === null || value === undefined || value === ""
+                ? "Not available"
+                : String(value);
+
+        item.appendChild(title);
+        item.appendChild(text);
+
+        container.appendChild(item);
     }
 
-    if (typeof value === "boolean") {
-        return value ? "Yes" : "No";
+    async function searchTrain(number) {
+
+        result.textContent = "Searching train information...";
+
+        button.disabled = true;
+        button.textContent = "Searching...";
+
+        try {
+
+            const response = await fetch(
+                "/api/train?number=" + encodeURIComponent(number)
+            );
+
+            const responseData = await response.json();
+
+            if (!response.ok || responseData.success === false) {
+
+                throw new Error(
+                    responseData.error ||
+                    responseData.message ||
+                    "Unable to get train information."
+                );
+
+            }
+
+            const train = responseData.data || responseData;
+
+            result.replaceChildren();
+
+            const card = document.createElement("div");
+            card.className = "train-card";
+
+            const heading = document.createElement("h2");
+
+            heading.textContent =
+                train.train_name || "Train Information";
+
+            card.appendChild(heading);
+
+            const info = document.createElement("div");
+            info.className = "train-info";
+
+            addInfo(info, "Train Number", train.train_number);
+
+            addInfo(info, "Journey Date", train.journey_date);
+
+            addInfo(info, "Current Station", train.current_station_name);
+
+            addInfo(info, "Next Station", train.next_station_name);
+
+            addInfo(info, "Train Status", train.status_text);
+
+            addInfo(
+                info,
+                "Current Speed",
+                train.speed_kmph != null
+                    ? train.speed_kmph + " km/h"
+                    : null
+            );
+
+            addInfo(
+                info,
+                "Distance Covered",
+                train.distance_covered_km != null
+                    ? train.distance_covered_km + " km"
+                    : null
+            );
+
+            addInfo(
+                info,
+                "Distance Remaining",
+                train.distance_remaining_km != null
+                    ? train.distance_remaining_km + " km"
+                    : null
+            );
+
+            addInfo(info, "Estimated Arrival", train.eta);
+
+            card.appendChild(info);
+
+            result.appendChild(card);
+
+            if (Array.isArray(train.stations)) {
+
+                const routeTitle = document.createElement("h3");
+
+                routeTitle.className = "route-title";
+                routeTitle.textContent = "🚉 Train Route";
+
+                result.appendChild(routeTitle);
+
+                train.stations.forEach(function (station) {
+
+                    const item = document.createElement("div");
+                    item.className = "station-item";
+
+                    const name = document.createElement("strong");
+
+                    name.textContent =
+                        station.station_name ||
+                        station.station_code ||
+                        "Station";
+
+                    const details = document.createElement("p");
+
+                    details.textContent =
+                        "Arrival: " +
+                        (station.scheduled_arrival || "N/A") +
+                        " | Departure: " +
+                        (station.scheduled_departure || "N/A");
+
+                    item.appendChild(name);
+                    item.appendChild(details);
+
+                    result.appendChild(item);
+
+                });
+
+            }
+
+        } catch (error) {
+
+            result.replaceChildren();
+
+            const message = document.createElement("p");
+
+            message.className = "error-message";
+            message.textContent = error.message;
+
+            result.appendChild(message);
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Search Train";
+
+        }
     }
 
-    if (typeof value === "object") {
-        return null;
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const number = input.value.trim();
+
+        if (!/^[0-9]{4,6}$/.test(number)) {
+
+            result.textContent =
+                "Please enter a valid train number.";
+
+            return;
+        }
+
+        searchTrain(number);
+
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialSearch = params.get("search");
+
+    if (initialSearch) {
+
+        input.value = initialSearch;
+        form.requestSubmit();
+
     }
 
-    return String(value);
+});
 
-}
+</script>
 
-function createItem(label, value) {
-
-    const item = document.createElement("div");
-    item.className = "train-item";
-
-    const heading = document.createElement("span");
-    heading.className = "train-label";
-    heading.textContent = formatLabel(label);
-
-    const content = document.createElement("div");
-    content.className = "train-value";
-    content.textContent = formatValue(value);
-
-    item.appendChild(heading);
-    item.appendChild(content);
-
-    return item;
-
-}
-
-function renderData(data, container, depth = 0) {
-
-    if (depth > 5) return;
-
-    if (Array.isArray(data)) {
-
-        data.forEach((item
+</body>
+</html>
