@@ -1,190 +1,190 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Search Indian train live status and travel information with Zyno Technologies.">
-    <title>Train Tracking | Zyno Technologies</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .page-section {
-            max-width: 850px;
-            margin: 60px auto;
-            padding: 25px;
-        }    .page-section h1 {
-        text-align: center;
-        color: #07152e;
-        margin-bottom: 12px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .page-intro {
-        text-align: center;
-        color: #65738a;
-        margin-bottom: 30px;
-    }
+<title>Live Train Tracking</title>
 
-    .train-search {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 25px;
-    }
+<link rel="stylesheet" href="style.css">
 
-    .train-search input {
-        flex: 1;
-        min-width: 0;
-        padding: 14px;
-        border: 1px solid #ccd5e3;
-        border-radius: 8px;
-        font-size: 16px;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    .train-search button {
-        padding: 14px 25px;
-        border: 0;
-        border-radius: 8px;
-        background: #087cf0;
-        color: white;
-        font-weight: bold;
-        cursor: pointer;
-    }
+.train-page {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+    color: white;
+    text-align: center;
+}
 
-    .result-box {
-        background: white;
-        border: 1px solid #e1e7f0;
-        border-radius: 12px;
-        padding: 22px;
-        min-height: 100px;
-        overflow-wrap: anywhere;
-    }
+.train-page h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
 
-    .result-box pre {
-        white-space: pre-wrap;
-        font-size: 13px;
-        overflow-x: auto;
-    }
+.train-page input {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
 
-    .status-message {
-        color: #52627a;
-        text-align: center;
-    }
+.train-page button {
+    width: 100%;
+    padding: 14px;
+    background: #078cff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
 
-    @media (max-width: 500px) {
-        .train-search {
-            flex-direction: column;
-        }
+.train-page button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
 
-        .train-search button {
-            width: 100%;
-        }
-    }
+#trainResult {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.train-card {
+    background: #172b49;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.train-card h3 {
+    color: #42baff;
+    margin-top: 0;
+}
+
+.train-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #40516a;
+}
+
+.train-label {
+    color: #aebed4;
+    font-size: 13px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.train-value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.error {
+    background: #612b35;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+}
+
 </style>
+</head>
 
-</head><body><header class="header">
-    <div class="container navbar">
-        <a href="index.html" class="logo">
-            ZYNO <span>TECHNOLOGIES</span>
-        </a>    <nav>
-        <a href="index.html">Home</a>
-        <a href="train.html">Trains</a>
-        <a href="bus.html">Buses</a>
-        <a href="maps.html">Maps</a>
-    </nav>
-</div>
+<body>
 
-</header><main class="page-section">
-    <h1>🚆 Train Live Status</h1><p class="page-intro">
-    Enter a train number to check the available live status information.
-</p>
+<div class="train-page">
 
-<form class="train-search" id="trainSearchForm">
+    <h1>🚆 Live Train Tracking</h1>
+
+    <p>Enter your Indian Train Number</p>
+
     <input
         type="text"
         id="trainNumber"
-        placeholder="Enter 5-digit train number"
-        inputmode="numeric"
+        placeholder="Example: 12727"
         maxlength="6"
-        required
+        inputmode="numeric"
     >
 
-    <button type="submit" id="trainSearchButton">
+    <button id="searchButton" onclick="searchTrain()">
         Search Train
     </button>
-</form>
 
-<div class="result-box" id="trainResult" aria-live="polite">
-    <p class="status-message">
-        Enter a train number to begin.
-    </p>
+    <div id="trainResult" aria-live="polite">
+        <div class="train-card">
+            Enter a train number to see train information.
+        </div>
+    </div>
+
 </div>
 
-</main><footer class="footer">
-    <h3>ZYNO TECHNOLOGIES</h3>
-    <p>Smart Digital Solutions</p>
-    <p>© <span id="year"></span> Zyno Technologies</p>
-</footer><script>
-document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("trainSearchForm");
-    const input = document.getElementById("trainNumber");
-    const button = document.getElementById("trainSearchButton");
-    const result = document.getElementById("trainResult");
+<script>
 
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+const result = document.getElementById("trainResult");
+const searchButton = document.getElementById("searchButton");
+const trainInput = document.getElementById("trainNumber");
 
-    async function searchTrain(number) {
-        result.textContent = "Searching train information...";
-        button.disabled = true;
-        button.textContent = "Searching...";
+function formatLabel(key) {
 
-        try {
-            const response = await fetch(
-                "/api/train?number=" + encodeURIComponent(number)
-            );
+    return String(key)
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/[_-]/g, " ")
+        .replace(/\b\w/g, char => char.toUpperCase());
 
-            const data = await response.json();
+}
 
-            if (!response.ok) {
-                throw new Error(data.error || "Unable to get train information.");
-            }
+function formatValue(value) {
 
-            result.replaceChildren();
-
-            const heading = document.createElement("h2");
-            heading.textContent = "Train API Response";
-            result.appendChild(heading);
-
-            const output = document.createElement("pre");
-            output.textContent = JSON.stringify(data, null, 2);
-            result.appendChild(output);
-
-        } catch (error) {
-            result.textContent = error.message;
-        } finally {
-            button.disabled = false;
-            button.textContent = "Search Train";
-        }
+    if (value === null || value === undefined) {
+        return "Not available";
     }
 
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const number = input.value.trim();
-
-        if (!/^[A-Z0-9]{4,6}$/i.test(number)) {
-            result.textContent =
-                "Please enter a valid 4 to 6 character train number.";
-            return;
-        }
-
-        searchTrain(number);
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    const initialSearch = params.get("search");
-
-    if (initialSearch) {
-        input.value = initialSearch;
-        form.requestSubmit();
+    if (typeof value === "boolean") {
+        return value ? "Yes" : "No";
     }
-});
-</script></body>
-</html>
+
+    if (typeof value === "object") {
+        return null;
+    }
+
+    return String(value);
+
+}
+
+function createItem(label, value) {
+
+    const item = document.createElement("div");
+    item.className = "train-item";
+
+    const heading = document.createElement("span");
+    heading.className = "train-label";
+    heading.textContent = formatLabel(label);
+
+    const content = document.createElement("div");
+    content.className = "train-value";
+    content.textContent = formatValue(value);
+
+    item.appendChild(heading);
+    item.appendChild(content);
+
+    return item;
+
+}
+
+function renderData(data, container, depth = 0) {
+
+    if (depth > 5) return;
+
+    if (Array.isArray(data)) {
+
+        data.forEach((item
