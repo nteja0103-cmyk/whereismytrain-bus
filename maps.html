@@ -3,54 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Maps | Where Is My Train & Bus</title>
+
+    <meta name="description" content="Explore places and travel locations using maps with Zyno Technologies.">
+
+    <title>Maps | Zyno Technologies</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .map-page {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 25px;
-            background: #142b4b;
-            border-radius: 15px;
-            color: white;
+        .maps-section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .maps-section h1 {
             text-align: center;
+            color: #07152e;
+        }
+
+        .maps-description {
+            text-align: center;
+            color: #65738a;
+            margin: 12px 0 25px;
+        }
+
+        .map-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .map-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #ccd5e3;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .map-search button,
+        .location-button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #087cf0;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .location-button {
+            margin-bottom: 20px;
+            background: #087d58;
         }
 
         .map-frame {
             width: 100%;
             height: 450px;
-            border: 0;
+            border: 1px solid #dce3ee;
             border-radius: 12px;
-            margin-top: 20px;
+            background: #eaf2fc;
         }
 
-        .map-button {
-            display: inline-block;
-            margin: 10px;
-            padding: 12px 22px;
-            background: #1685ff;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
+        .map-note {
+            margin-top: 15px;
+            color: #65738a;
+            font-size: 14px;
+        }
+
+        @media (max-width: 550px) {
+            .map-search {
+                flex-direction: column;
+            }
+
+            .map-search button {
+                width: 100%;
+            }
+
+            .map-frame {
+                height: 350px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="map-page">
-        <h1>🗺️ Explore Maps</h1>
-        <p>Explore places, roads and routes on the map.</p>
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">
+            ZYNO <span>TECHNOLOGIES</span>
+        </a>
 
-        <a class="map-button"
-           href="https://www.google.com/maps"
-           target="_blank">Open Google Maps</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="train.html">Trains</a>
+            <a href="bus.html">Buses</a>
+            <a href="maps.html">Maps</a>
+        </nav>
+    </div>
+</header>
 
-        <iframe
-            class="map-frame"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=77.4%2C14.4%2C78.2%2C14.9&layer=mapnik"
-            title="Explore Map">
-        </iframe>
+<main class="maps-section">
 
-        <br><br
+    <h1>🗺️ Explore Maps</h1>
+
+    <p class="maps-description">
+        Search locations and explore places across India.
+    </p>
+
+    <form class="map-search" id="mapSearchForm">
+        <input
+            type="text"
+            id="mapLocation"
+            placeholder="Enter city, station or location"
+            required
+        >
+
+        <button type="submit">Search Location</button>
+    </form>
+
+    <button type="button" class="location-button" id="currentLocationButton">
+        📍 Find My Location
+    </button>
+
+    <iframe
+        id="mapFrame"
+        class="map-frame"
+        title="Interactive map"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=77.4%2C13.0%2C78.0%2C13.5&layer=mapnik"
+        loading="lazy">
+    </iframe>
+
+    <p class="map-note" id="mapMessage" aria-live="polite">
+        Map provided by OpenStreetMap. Location access requires your permission.
+    </p>
+
+</main>
+
+<footer class="footer">
+    <h3>ZYNO TECHNOLOGIES</h3>
+    <p>Smart Digital Solutions</p>
+    <p>© <span id="year"></span> Zyno Technologies</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("mapSearchForm");
+    const input = document.getElementById("mapLocation");
+    const frame = document.getElementById("mapFrame");
+    const message = document.getElementById("mapMessage");
+    const locationButton =
+        document.getElementById("currentLocationButton");
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    function showMap(latitude, longitude) {
+        const delta = 0.05;
+
+        const left = longitude - delta;
+        const right = longitude + delta;
+        const bottom = latitude - delta;
+        const top = latitude + delta;
+
+        const bounds = [
+            left,
+            bottom,
+            right,
+            top
+        ].join(",");
+
+        frame.src =
+            "https://www.openstreetmap.org/export/embed.html?bbox=" +
+            encodeURIComponent(bounds) +
+            "&layer=mapnik&marker=" +
+            encodeURIComponent(latitude + "," + longitude);
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const location = input.value.trim();
+
+        if (!location) {
+            message.textContent = "Please enter a location.";
+            return;
+        }
+
+        message.textContent = "Opening map search...";
+
+        frame.src =
+            "https://www.openstreetmap.org/export/embed.html?query=" +
+            encodeURIComponent(location);
+
+        message.textContent =
+            "If the location is not shown, open the search in OpenStreetMap.";
+
+    });
+
+    locationButton.addEventListener("click", function () {
+
+        if (!navigator.geolocation) {
+            message.textContent =
+                "Geolocation is not supported by this browser.";
+            return;
+        }
+
+        message.textContent =
+            "Requesting permission to access your location...";
+
+        navigator.geolocation.getCurrentPosition(
+            function (position) {
+
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                showMap(latitude, longitude);
+
+                message.textContent =
+                    "Your current location is shown on the map.";
+
+            },
+            function (error) {
+
+                if (error.code === 1) {
+                    message.textContent =
+                        "Location permission was denied.";
+                } else {
+                    message.textContent =
+                        "Unable to get your location. Please try again.";
+                }
+
+            }
+        );
+
+    });
+
+});
+</script>
+
+</body>
+</html>
