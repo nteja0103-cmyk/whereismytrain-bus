@@ -1,44 +1,68 @@
-let selectedMode = "train";
+// =================================
+// ZYNO TECHNOLOGIES
+// MAIN JAVASCRIPT
+// =================================
 
-function selectMode(mode) {
-    selectedMode = mode;
+document.addEventListener("DOMContentLoaded", function () {
 
-    document.querySelectorAll(".tab").forEach(tab => {
-        tab.classList.remove("active");
-    });
+    const trainTab = document.getElementById("trainTab");
+    const busTab = document.getElementById("busTab");
 
-    event.target.classList.add("active");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const searchButton = document.getElementById("searchButton");
+    const searchMessage = document.getElementById("searchMessage");
 
-    const numberInput = document.getElementById("number");
+    const currentYear = document.getElementById("currentYear");
 
-    if (numberInput) {
-        numberInput.placeholder =
-            mode === "train" ? "Enter Train Number" : "Enter Bus Number";
-    }
-}
+    let selectedType = "train";
 
-function searchTravel() {
-    const from = document.getElementById("from").value.trim();
-    const to = document.getElementById("to").value.trim();
+    // CURRENT YEAR
 
-    if (!from || !to) {
-        alert("Please enter both From and To locations.");
-        return;
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
     }
 
-    alert("Search: " + from + " to " + to +
-          "\nLive results integration will be added next.");
-}
+    // TRAIN TAB
 
-function searchNumber() {
-    const number = document.getElementById("number").value.trim();
+    if (trainTab) {
+        trainTab.addEventListener("click", function () {
 
-    if (!number) {
-        alert("Please enter a " + selectedMode + " number.");
-        return;
+            selectedType = "train";
+
+            trainTab.classList.add("active");
+            busTab.classList.remove("active");
+
+            searchInput.placeholder = "Enter train number or name";
+
+            searchMessage.textContent =
+                "Enter a train number or name to search.";
+
+            searchInput.value = "";
+        });
     }
 
-    const page = selectedMode === "train" ? "train.html" : "bus.html";
+    // BUS TAB
 
-    window.location.href = page + "?number=" + encodeURIComponent(number);
-}
+    if (busTab) {
+        busTab.addEventListener("click", function () {
+
+            selectedType = "bus";
+
+            busTab.classList.add("active");
+            trainTab.classList.remove("active");
+
+            searchInput.placeholder = "Enter bus number or route";
+
+            searchMessage.textContent =
+                "Enter a bus number or route to search.";
+
+            searchInput.value = "";
+        });
+    }
+
+    // SEARCH FORM
+
+    if (searchForm) {
+
+        searchForm
