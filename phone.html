@@ -3,35 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phone Safety | Where Is My Train & Bus</title>
+    <title>Phone GPS | Zyno Technologies</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .phone-page {
-            max-width: 700px;
+        .phone-container {
+            max-width: 650px;
             margin: 50px auto;
-            padding: 30px;
-            background: #142b4b;
+            padding: 25px;
+            background: white;
             border-radius: 15px;
-            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             text-align: center;
         }
 
-        .phone-page button {
-            padding: 13px 25px;
-            background: #1685ff;
+        .phone-container h1 {
+            color: #123b68;
+        }
+
+        .phone-container button {
+            padding: 13px 22px;
+            background: #123b68;
             color: white;
             border: none;
             border-radius: 8px;
             cursor: pointer;
-            margin: 10px;
+            font-size: 16px;
+        }
+
+        #locationResult {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="phone-page">
-        <h1>📱 Phone Safety & Recovery</h1>
+<header>
+    <h2>Zyno Technologies</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="train.html">Trains</a>
+        <a href="bus.html">Buses</a>
+        <a href="maps.html">Maps</a>
+    </nav>
+</header>
 
-        <p>Lost your phone? Use official services to locate or protect your own device.</p
+<main class="phone-container">
+    <h1>Phone GPS Location</h1>
+    <p>Allow location permission to view your phone's current location.</p>
+
+    <button id="locationButton">Get My Location</button>
+
+    <div id="locationResult">
+        Your location will appear here.
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Zyno Technologies. All rights reserved.</p>
+</footer>
+
+<script>
+    const button = document.getElementById("locationButton");
+    const output = document.getElementById("locationResult");
+
+    button.addEventListener("click", function() {
+        if (!navigator.geolocation) {
+            output.textContent = "GPS location is not supported by this browser.";
+            return;
+        }
+
+        output.textContent = "Getting your location...";
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+                const accuracy = position.coords.accuracy;
+
+                output.innerHTML = `
+                    <h3>Location Found</h3>
+                    <p>Latitude: ${latitude}</p>
+                    <p>Longitude: ${longitude}</p>
+                    <p>Accuracy: ${Math.round(accuracy)} metres</p>
+                    <a href="https://www.google.com/maps?q=${latitude},${longitude}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                       Open Location in Google Maps
+                    </a>
+                `;
+            },
+            function(error) {
+                output.textContent =
+                    "Unable to get location. Please allow location permission and try again.";
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 15000
+            }
+        );
+    });
+</script>
+
+</body>
+</html>
