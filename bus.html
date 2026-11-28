@@ -3,67 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Bus Tracking | Where Is My Train & Bus</title>
+
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        .bus-page {
-            max-width: 750px;
-            margin: 60px auto;
-            padding: 30px;
-            background: #142b4b;
-            border-radius: 15px;
-            text-align: center;
-            color: white;
-        }
-
-        .bus-page input {
-            width: 90%;
-            padding: 14px;
-            margin: 15px 0;
-            border: none;
-            border-radius: 8px;
-        }
-
-        .bus-page button {
-            padding: 13px 30px;
-            background: #1685ff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        #result {
-            margin-top: 25px;
-        }
-    </style>
 </head>
 
 <body>
 
     <div class="bus-page">
+
         <h1>🚌 Bus Tracking</h1>
+
         <p>Enter your bus number to search.</p>
 
-        <input type="text" id="busNumber"
-               placeholder="Enter Bus Number">
+        <input
+            type="text"
+            id="busNumber"
+            placeholder="Enter Bus Number"
+        >
 
         <br>
 
-        <button onclick="searchBus()">Search Bus</button>
+        <button onclick="searchBus()">
+            Search Bus
+        </button>
 
         <div id="result"></div>
 
         <br>
+
         <a href="index.html">← Back to Home</a>
+
     </div>
 
     <script>
+
         const params = new URLSearchParams(window.location.search);
 
         document.getElementById("busNumber").value =
             params.get("number") || "";
 
         function searchBus() {
-            const number = document.getElementById("busNumber").value.trim();
+
+            const number = document
+                .getElementById("busNumber")
+                .value.trim();
+
+            if (!number) {
+                alert("Please enter bus number");
+                return;
+            }
+
+            document.getElementById("result").innerHTML =
+                "<h3>Bus Number: " + number + "</h3>" +
+                "<p>Live tracking API integration is pending.</p>";
+
+        }
+
+    </script>
+
+</body>
+</html>
