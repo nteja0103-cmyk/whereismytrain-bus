@@ -3,48 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Distance Calculator | Where Is My Train & Bus</title>
+    <title>Distance Calculator | Zyno Technologies</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .distance-page {
-            max-width: 700px;
+        .distance-container {
+            max-width: 650px;
             margin: 50px auto;
-            padding: 30px;
-            background: #142b4b;
+            padding: 25px;
+            background: white;
             border-radius: 15px;
-            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             text-align: center;
         }
 
-        .distance-page input {
-            width: 90%;
-            padding: 14px;
-            margin: 12px 0;
-            border: none;
-            border-radius: 8px;
+        .distance-container h1 {
+            color: #123b68;
         }
 
-        .distance-page button {
-            padding: 13px 25px;
-            background: #1685ff;
+        .distance-container input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .distance-container button {
+            width: 100%;
+            padding: 14px;
+            background: #123b68;
             color: white;
             border: none;
             border-radius: 8px;
             cursor: pointer;
+            font-size: 16px;
         }
 
         #result {
             margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="distance-page">
-        <h1>📏 Distance Calculator</h1>
-        <p>Calculate the distance between two locations.</p>
+<header>
+    <h2>Zyno Technologies</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="train.html">Trains</a>
+        <a href="bus.html">Buses</a>
+        <a href="maps.html">Maps</a>
+    </nav>
+</header>
 
-        <input type="text" id="from" placeholder="From Location">
-        <input type="text" id="to" placeholder="To Location">
+<main class="distance-container">
+    <h1>Distance Calculator</h1>
+    <p>Calculate
