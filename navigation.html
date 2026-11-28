@@ -3,41 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Navigation | Where Is My Train & Bus</title>
+    <title>Navigation | Zyno Technologies</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .nav-page {
-            max-width: 750px;
+        .navigation-container {
+            max-width: 700px;
             margin: 50px auto;
-            padding: 30px;
-            background: #142b4b;
+            padding: 25px;
+            background: white;
             border-radius: 15px;
-            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             text-align: center;
         }
 
-        .nav-page input {
-            width: 90%;
-            padding: 14px;
-            margin: 12px 0;
-            border: none;
-            border-radius: 8px;
+        .navigation-container h1 {
+            color: #123b68;
         }
 
-        .nav-page button {
-            padding: 13px 25px;
-            background: #1685ff;
+        .navigation-container input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .navigation-container button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: #123b68;
             color: white;
             border: none;
             border-radius: 8px;
             cursor: pointer;
+            font-size: 16px;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="nav-page">
-        <h1>🧭 Route Navigation</h1>
-        <p>Enter your starting point and
+<header>
+    <h2>Zyno Technologies</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="train.html">Trains</a>
+        <a href="bus.html">Buses</a>
+        <a href="maps.html">Maps</a>
+    </nav>
+</header>
+
+<main class="navigation-container">
+    <h1>Route Navigation</h1>
+    <p>Enter your starting point and destination.</p>
+
+    <form id="routeForm">
+        <input
+            type="text"
+            id="start"
+            placeholder="Starting location"
+            required
+        >
+
+        <input
+            type="text"
+            id="destination"
+            placeholder="Destination"
+            required
+        >
+
+        <button type="submit">Get Directions</
