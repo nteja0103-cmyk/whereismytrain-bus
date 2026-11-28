@@ -1,82 +1,94 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Train Tracking | Where Is My Train & Bus</title>
+    <title>Live Train Tracking</title>
     <link rel="stylesheet" href="style.css">
-
     <style>
         .train-page {
-            max-width: 750px;
-            margin: 60px auto;
-            padding: 30px;
-            background: #142b4b;
-            border-radius: 15px;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 25px;
             text-align: center;
-        }
-
-        .train-page input {
-            width: 90%;
-            padding: 14px;
-            margin: 15px 0;
-            border: none;
-            border-radius: 8px;
-        }
-
-        .train-page button {
-            padding: 13px 30px;
-            background: #1685ff;
             color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
+        }    .train-page input {
+        width: 90%;
+        padding: 14px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border: 1px solid #555;
+    }
+
+    .train-page button {
+        padding: 12px 25px;
+        background: #078cff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #trainResult {
+        margin-top: 20px;
+        padding: 15px;
+        background: #172b49;
+        border-radius: 8px;
+        overflow-wrap: anywhere;
+        text-align: left;
+    }
+</style>
+
+</head><body><div class="train-page">
+    <h1>🚆 Live Train Tracking</h1>
+    <p>Enter your Indian train number</p><input
+    type="text"
+    id="trainNumber"
+    placeholder="Example: 12727"
+    maxlength="6"
+>
+
+<br>
+
+<button onclick="searchTrain()">Search Train</button>
+
+<div id="trainResult">
+    Train details will appear here.
+</div>
+
+</div><script>
+async function searchTrain() {
+    const number = document.getElementById("trainNumber").value.trim();
+    const result = document.getElementById("trainResult");
+
+    if (!/^\d{5}$/.test(number)) {
+        result.textContent = "Please enter a valid 5-digit train number.";
+        return;
+    }
+
+    result.textContent = "Loading train information...";
+
+    try {
+        const response = await fetch(
+            "/api/train?number=" + encodeURIComponent(number)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Train information unavailable");
         }
 
-        #result {
-            margin-top: 25px;
-            color: white;
-        }
-    </style>
-</head>
+        result.innerHTML = "<h3>Train Information</h3>";
 
-<body>
+        const pre = document.createElement("pre");
+        pre.style.whiteSpace = "pre-wrap";
+        pre.textContent = JSON.stringify(data, null, 2);
 
-    <div class="train-page">
-        <h1>🚆 Train Tracking</h1>
-        <p>Enter your train number to search.</p>
+        result.appendChild(pre);
 
-        <input type="text" id="trainNumber"
-               placeholder="Enter Train Number">
-
-        <br>
-
-        <button onclick="searchTrain()">Search Train</button>
-
-        <div id="result"></div>
-
-        <br>
-        <a href="index.html">← Back to Home</a>
-    </div>
-
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        document.getElementById("trainNumber").value =
-            params.get("number") || "";
-
-        function searchTrain() {
-            const number = document.getElementById("trainNumber").value.trim();
-
-            if (!number) {
-                alert("Please enter train number");
-                return;
-            }
-
-            document.getElementById("result").innerHTML =
-                "<h3>Train Number: " + number + "</h3>" +
-                "<p>Live tracking API integration is pending.</p>";
-        }
-    </script>
-
-</body>
+    } catch (error) {
+        result.textContent = "Error: " + error.message;
+    }
+}
+</script></body>
 </html>
